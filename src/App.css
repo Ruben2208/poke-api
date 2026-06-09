@@ -1,0 +1,321 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    padding:30px;
+
+    font-family:'Segoe UI',sans-serif;
+
+    background:
+    radial-gradient(circle at top,#1b1b4b 0%,#0b0b1d 40%,#050510 100%);
+
+    color:white;
+}
+
+/* ===== HEADER ===== */
+
+.header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.pokemon-title{
+    font-size:6rem;
+    font-weight:900;
+
+    color:#ffcb05;
+
+    letter-spacing:4px;
+
+    -webkit-text-stroke:6px #2a75bb;
+
+    text-shadow:
+    4px 4px 0 #1d4ed8,
+    8px 8px 15px rgba(0,0,0,.7);
+
+    transform:rotate(-3deg);
+}
+
+.pokedex-title{
+    margin-top:-15px;
+
+    font-size:2.5rem;
+    font-weight:800;
+
+    color:white;
+
+    text-transform:uppercase;
+    letter-spacing:6px;
+
+    text-shadow:
+    0 0 10px #ef4444,
+    0 0 20px #ef4444,
+    0 0 35px #ef4444;
+}
+
+/* ===== BUSCADOR ===== */
+
+.buscar{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:50px;
+    flex-wrap:wrap;
+}
+
+.buscar input{
+    width:450px;
+    max-width:90%;
+
+    padding:18px 25px;
+
+    border:none;
+    border-radius:50px;
+
+    background:#141426;
+
+    color:white;
+    font-size:1rem;
+
+    box-shadow:
+    0 0 10px rgba(255,203,5,.2),
+    inset 0 0 10px rgba(255,255,255,.05);
+}
+
+.buscar input:focus{
+    outline:none;
+
+    box-shadow:
+    0 0 15px #ffcb05,
+    0 0 30px rgba(255,203,5,.4);
+}
+
+.buscar button{
+    padding:18px 30px;
+
+    border:none;
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-weight:800;
+
+    background:linear-gradient(
+    135deg,
+    #ffcb05,
+    #ff9500);
+
+    color:#111;
+
+    transition:.3s;
+}
+
+.buscar button:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 0 15px #ffcb05,
+    0 0 30px #ff9500;
+}
+
+/* ===== GRID ===== */
+
+.pokedex{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fill,minmax(230px,1fr));
+
+    gap:25px;
+}
+
+/* ===== CARD ===== */
+
+.card{
+    position:relative;
+
+    background:#171717;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    text-align:center;
+
+    overflow:hidden;
+
+    border:1px solid #4ade80;
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 20px rgba(0,0,0,.4);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 0 20px rgba(74,222,128,.5),
+    0 15px 25px rgba(0,0,0,.6);
+}
+
+/* NUMERO */
+
+.id{
+    position:absolute;
+
+    top:10px;
+    left:10px;
+
+    font-weight:bold;
+
+    color:#e2e8f0;
+}
+
+/* LUZ SUPERIOR */
+
+.dot{
+    position:absolute;
+
+    top:10px;
+    right:10px;
+
+    width:15px;
+    height:15px;
+
+    border-radius:50%;
+
+    background:#86efac;
+
+    box-shadow:
+    0 0 10px #86efac,
+    0 0 20px #86efac;
+}
+
+/* IMAGEN */
+
+.img-container{
+    width:150px;
+    height:150px;
+
+    margin:15px auto;
+
+    border-radius:50%;
+
+    background:#444;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+.img-container img{
+    width:120px;
+    height:120px;
+
+    object-fit:contain;
+
+    transition:.4s;
+
+    filter:
+    drop-shadow(0 10px 10px rgba(0,0,0,.5));
+}
+
+.card:hover img{
+    transform:scale(1.15);
+}
+
+/* NOMBRE */
+
+.card h3{
+    font-size:1.8rem;
+
+    margin:15px 0;
+
+    color:white;
+
+    text-transform:capitalize;
+}
+
+/* ESTADISTICAS */
+
+.stats{
+    display:flex;
+    justify-content:space-around;
+
+    margin-top:15px;
+}
+
+.stats span{
+    display:block;
+
+    color:#9ca3af;
+
+    font-size:.8rem;
+}
+
+.stats strong{
+    display:block;
+
+    margin-top:5px;
+}
+
+/* TIPO */
+
+.tipo{
+    margin-top:20px;
+
+    color:#d1d5db;
+}
+
+.tipo strong{
+    color:white;
+}
+
+/* HABILIDADES */
+
+.card ul{
+    list-style:none;
+    margin-top:10px;
+}
+
+.card li{
+    margin:5px auto;
+
+    width:fit-content;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+    background:#262626;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .pokemon-title{
+        font-size:4rem;
+    }
+
+    .pokedex-title{
+        font-size:1.8rem;
+    }
+
+    .buscar{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .buscar input{
+        width:100%;
+    }
+}
